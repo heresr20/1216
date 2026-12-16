@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f3">
+    <meta name="description" content="여행모아 관리자 전용 로그인">
+    <title>관리자 로그인 | 여행모아</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/auth.css">
+    <script type="module" src="../js/admin-login.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <header class="auth-header"><a class="brand" href="../index.html" aria-label="여행모아 홈"><span class="brand-mark" aria-hidden="true">여</span><span>여행모아</span></a><a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 사이트 홈</a></header>
+    <main id="main" class="auth-layout">
+      <section class="auth-aside" aria-label="관리자 안내"><div class="aside-orbit orbit-one"></div><div class="aside-orbit orbit-two"></div><span class="aside-spark" aria-hidden="true">✳</span><p class="eyebrow">TRAVEL MOA · ADMIN</p><h1>여행모아<br>운영 콘솔 <em>로그인</em></h1><p class="aside-copy">Firebase에서 관리자로 승인된 계정만<br>운영 데이터에 접근할 수 있습니다.</p><span class="aside-caption">AUTHORIZED ACCOUNTS ONLY.</span></section>
+      <section class="auth-main"><div class="auth-card"><p class="eyebrow">ADMINISTRATOR ACCESS</p><h2>관리자 로그인</h2><p class="auth-intro">관리자 계정으로 로그인해 주세요.</p>
+        <form class="auth-form" id="admin-login-form" novalidate>
+          <label for="email">관리자 이메일</label><input id="email" name="email" type="email" autocomplete="username" placeholder="admin@example.com" required>
+          <div class="label-row"><label for="password">비밀번호</label><a href="password-reset.html">비밀번호 재설정</a></div><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="비밀번호를 입력해 주세요" required><button class="password-toggle" type="button" aria-label="비밀번호 표시" aria-pressed="false">보기</button></div>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <button class="submit-button" type="submit">관리자 권한 확인 후 로그인 <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-legal">이메일 로그인만으로 관리자 권한이 생기지 않습니다. 승인된 Firebase 계정만 접속할 수 있습니다.</p>
+      </div><p class="auth-footer">© 2026 여행모아 · ADMIN STUDIO</p></section>
+    </main>
+  </body>
+</html>

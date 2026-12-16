@@ -137,7 +137,7 @@ async function connectAdminData() {
       import(`https://www.gstatic.com/firebasejs/${version}/firebase-auth.js`),
       import(`https://www.gstatic.com/firebasejs/${version}/firebase-database.js`),
     ]);
-    const app = appModule.initializeApp(firebaseConfig, "admin-console");
+    const app = appModule.initializeApp(firebaseConfig);
     const auth = authModule.getAuth(app);
     const database = dbModule.getDatabase(app);
     authModule.onAuthStateChanged(auth, async (user) => {

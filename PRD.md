@@ -39,6 +39,7 @@
 | 메뉴 | 화면 파일 | 주요 내용 |
 | --- | --- | --- |
 | 대시보드 | `/html/admin-dashboard.html` | 예약·매출·취소 KPI, 오늘 일정, 추이, 알림 |
+| 관리자 로그인 | `/html/admin-login.html` | Firebase Authentication 인증 후 `admin: true` custom claim 확인 |
 | 예약 관리 | `/html/admin-bookings.html` | 검색·기간/상태 필터, 상세 확인, 확정·취소·완료 처리 |
 | 서비스 관리 | `/html/admin-services.html` | 서비스 생성·수정·노출 상태·가격·소요시간 |
 | 제공자/자원 관리 | `/html/admin-resources.html` | 제공자·지점·공간·자원과 서비스 연결 |

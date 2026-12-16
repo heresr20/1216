@@ -1,0 +1,51 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      ".read": "auth != null && auth.token.admin === true",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".write": "auth != null && auth.uid === $uid && !data.exists()",
+        ".validate": "newData.hasChildren(['displayName','email','timezone','status','termsAcceptedAt','createdAt','updatedAt']) && !newData.child('role').exists()",
+        "displayName": { ".validate": "newData.isString() && newData.val().length <= 50" },
+        "email": { ".validate": "newData.isString() && newData.val() === auth.token.email" },
+        "timezone": { ".validate": "newData.isString()" },
+        "status": { ".validate": "newData.val() === 'active'" },
+        "termsAcceptedAt": { ".validate": "newData.isString()" },
+        "createdAt": { ".validate": "newData.isString()" },
+        "updatedAt": { ".validate": "newData.isString()" },
+        "$other": { ".validate": false }
+      }
+    },
+    "services": {
+      ".read": true
+    },
+    "resources": {
+      ".read": "auth != null && auth.token.admin === true"
+    },
+    "bookings": {
+      ".read": "auth != null && auth.token.admin === true",
+      "$bookingId": {
+        ".read": "auth != null && data.child('uid').val() === auth.uid"
+      }
+    },
+    "bookingByUser": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)"
+      }
+    },
+    "bookingByDate": {
+      ".read": "auth != null && auth.token.admin === true"
+    },
+    "availability": {
+      ".read": "auth != null"
+    },
+    "bookingEvents": {
+      ".read": "auth != null && auth.token.admin === true"
+    },
+    "settings": {
+      ".read": "auth != null && auth.token.admin === true"
+    }
+  }
+}

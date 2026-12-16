@@ -81,6 +81,8 @@ Realtime Database는 관계형 테이블 대신 JSON 트리를 사용한다. 다
 | `bookingEvents/{bookingId}/{eventId}` | `fromStatus`, `toStatus`, `actorUid`, `reason`, `createdAt` | 취소·변경·관리자 처리 감사 이력. append-only 규칙을 적용. |
 | `settings/booking` | `cancellationCutoffHours`, `confirmationMode`, `advanceBookingDays`, `currency`, `defaultTimezone` | 운영 정책. 관리자만 수정 가능하고 서버 경로에서 유효값을 검증. |
 
+회원가입 시 `users/{uid}`에 `displayName`, `email`, `timezone`, `status`, `termsAcceptedAt`, `createdAt`, `updatedAt`를 저장한다. 비밀번호는 Firebase Authentication에서만 관리하고 Realtime Database에 저장하지 않는다.
+
 ### 인덱스/보안 요구
 
 - 필요한 `.indexOn` 예: `bookings`: `uid`, `startAt`, `status`, `resourceId`; `services`: `active`, `categoryId`.
@@ -112,12 +114,13 @@ Realtime Database는 관계형 테이블 대신 JSON 트리를 사용한다. 다
 
 1. 요구사항과 화면 흐름을 확정하고 화면/공통 스타일/로직을 구현한다. Firebase 없이도 검토 가능한 초기 화면 상태를 준비한다.
 2. Firebase 프로젝트에서 Authentication과 Realtime Database를 활성화하고 개발/운영 환경을 구분한다.
-3. `firebase.json`, `database.rules.json`, 필요한 인덱스와 예시 스키마를 준비한다. `.env.example`에는 변수명만 기록하고 실제 비밀값은 커밋하지 않는다.
-4. Auth, 데이터 읽기/쓰기, 예약 생성·변경·취소 서버 경로를 연결한다. 동시 요청에서 중복 예약이 생기지 않도록 트랜잭션/원자적 업데이트를 구현한다.
-5. Emulator Suite 및 개발 Firebase 환경에서 회원/관리자 권한, 규칙, 예약 충돌, 취소 정책을 확인한다. 연동이 정상이고 보안 규칙 검증이 끝나기 전에는 GitHub 업로드를 진행하지 않는다.
-6. `.gitignore`를 확인하고 소스코드와 문서만 GitHub 저장소에 커밋·푸시한다. Firebase 서비스 계정 키와 실환경 `.env`는 제외한다.
-7. Vercel에서 GitHub 저장소를 연결하고 필요한 공개 Firebase 웹 설정 변수를 등록한다. 서버 함수가 필요한 경우 서버 전용 변수는 Vercel의 비밀 환경 변수로 등록한다.
-8. Vercel 미리보기 배포에서 경로, 반응형 화면, 인증, DB 읽기/쓰기, 예약 충돌 처리를 확인한 뒤 운영 도메인과 Firebase 허용 도메인을 설정하고 배포한다.
+3. Firebase Authentication에서 이메일/비밀번호 제공자를 활성화하고 웹 앱 설정을 `js/firebase-config.js`에 입력한다. 웹 설정은 브라우저 공개값이며 보안 경계가 아니므로 Authentication 도메인 제한과 Database Rules를 함께 설정한다.
+4. `firebase.json`, `database.rules.json`, 필요한 인덱스와 예시 스키마를 준비한다. `.env.example`에는 변수명만 기록하고 실제 비밀값은 커밋하지 않는다.
+5. Auth, 데이터 읽기/쓰기, 예약 생성·변경·취소 서버 경로를 연결한다. 동시 요청에서 중복 예약이 생기지 않도록 트랜잭션/원자적 업데이트를 구현한다.
+6. Emulator Suite 및 개발 Firebase 환경에서 회원/관리자 권한, 규칙, 예약 충돌, 취소 정책을 확인한다. 연동이 정상이고 보안 규칙 검증이 끝나기 전에는 GitHub 업로드를 진행하지 않는다.
+7. `.gitignore`를 확인하고 소스코드와 문서만 GitHub 저장소에 커밋·푸시한다. Firebase 서비스 계정 키와 실환경 `.env`는 제외한다.
+8. Vercel에서 GitHub 저장소를 연결하고 필요한 공개 Firebase 웹 설정 변수를 등록한다. 서버 함수가 필요한 경우 서버 전용 변수는 Vercel의 비밀 환경 변수로 등록한다.
+9. Vercel 미리보기 배포에서 경로, 반응형 화면, 인증, DB 읽기/쓰기, 예약 충돌 처리를 확인한 뒤 운영 도메인과 Firebase 허용 도메인을 설정하고 배포한다.
 
 ## 9. 초기 완료 기준
 

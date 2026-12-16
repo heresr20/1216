@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f3">
+    <meta name="description" content="여행모아에 로그인하고 나의 예약을 관리하세요.">
+    <title>로그인 | 여행모아</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/auth.css">
+    <script type="module" src="../js/auth.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <header class="auth-header"><a class="brand" href="../index.html" aria-label="여행모아 홈"><span class="brand-mark" aria-hidden="true">여</span><span>여행모아</span></a><a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 홈으로</a></header>
+    <main id="main" class="auth-layout">
+      <section class="auth-aside" aria-label="여행모아 소개"><div class="aside-orbit orbit-one"></div><div class="aside-orbit orbit-two"></div><span class="aside-spark" aria-hidden="true">✳</span><p class="eyebrow">YOUR JOURNEY, YOUR WAY</p><h1>기다리던 여행,<br>여기서 <em>시작해요.</em></h1><p class="aside-copy">마음에 담아둔 여행을 찾고<br>나에게 맞는 순간을 예약해 보세요.</p><span class="aside-caption">MAKE ROOM FOR THE MOMENTS THAT MATTER.</span></section>
+      <section class="auth-main"><div class="auth-card"><p class="eyebrow">WELCOME BACK</p><h2>로그인</h2><p class="auth-intro">여행모아와 함께 다음 여행을 준비해요.</p>
+        <form class="auth-form" id="login-form" novalidate>
+          <label for="email">이메일</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+          <div class="label-row"><label for="password">비밀번호</label><a href="password-reset.html">비밀번호를 잊으셨나요?</a></div><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="비밀번호를 입력해 주세요" required minlength="8"><button class="password-toggle" type="button" aria-label="비밀번호 표시" aria-pressed="false">보기</button></div>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <button class="submit-button" type="submit">로그인 <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-switch">아직 회원이 아니신가요? <a href="signup.html">회원가입</a></p>
+        <p class="auth-legal">계정 이용에는 여행모아의 <a href="policies.html#terms">이용약관</a> 및 <a href="policies.html#privacy">개인정보 처리방침</a>이 적용됩니다.</p>
+      </div><p class="auth-footer">© 2026 여행모아</p></section>
+    </main>
+  </body>
+</html>

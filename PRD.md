@@ -46,6 +46,8 @@
 | 고객 관리 | `/html/admin-customers.html` | 고객 조회, 예약 이력, 운영 메모(민감정보 최소화) |
 | 설정 | `/html/admin-settings.html` | 취소/확정 정책, 통화, 시간대, 알림 설정, 관리자 계정 안내 |
 
+관리자 메뉴는 `/html/admin-dashboard.html` 안에서 화면을 전환하는 반응형 콘솔로 구현하며, 위의 개별 관리자 HTML 경로는 해당 콘솔의 화면으로 이동하는 진입 경로로 제공한다. 실제 데이터 조회 전에 Firebase Authentication의 `admin: true` custom claim을 확인하고, Realtime Database Rules에서도 같은 권한을 강제한다.
+
 ## 4. 주요 흐름
 
 ### 회원 예약 흐름

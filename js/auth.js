@@ -72,7 +72,8 @@ document.querySelector("#login-form")?.addEventListener("submit", async (event) 
   try {
     const { auth, authModule } = await loadFirebase();
     await authModule.signInWithEmailAndPassword(auth, values.email.trim(), values.password);
-    window.location.assign("../index.html");
+    const next = new URLSearchParams(window.location.search).get("next");
+    window.location.assign(next === "admin-dashboard.html" ? "admin-dashboard.html" : "../index.html");
   } catch (error) {
     setMessage(error.message.startsWith("Firebase 설정") ? error.message : firebaseMessage(error));
     submit.disabled = false;
